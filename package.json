@@ -1,0 +1,27 @@
+{
+  "name": "sense",
+  "version": "1.0.0",
+  "description": "Understand any text in context with local AI",
+  "type": "module",
+  "scripts": {
+    "dev": "webpack --mode development --watch",
+    "build": "webpack --mode development",
+    "build:prod": "webpack --mode production",
+    "zip": "npm run build:prod && cd dist && zip -r ../sense-extension.zip . && cd ..",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.78"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "mini-css-extract-plugin": "^2.9.2",
+    "sharp": "^0.34.5",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.7.2",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}

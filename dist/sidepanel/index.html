@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sense</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel">
+    <header class="header">
+      <img src="../assets/icons/logo.svg" alt="Sense" class="logo">
+      <div class="header-text">
+        <h1 class="title">Sense</h1>
+        <p class="subtitle">Local AI for contextual understanding</p>
+      </div>
+      <!-- User Profile (shown when signed in) -->
+      <div id="user-profile" class="user-profile" style="display: none;">
+        <img id="user-avatar" class="user-avatar" alt="User">
+      </div>
+    </header>
+
+    <!-- Auth Section (shown when not signed in) -->
+    <div id="auth-section" class="auth-section">
+      <div class="auth-card">
+        <div class="auth-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h3>Sign in to Sense</h3>
+        <p>Sign in with your Google account to use the extension.</p>
+        <button id="google-signin-btn" class="google-signin-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Continue with Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content (hidden until signed in) -->
+    <div id="main-content" class="main-content" style="display: none;">
+      <!-- Status Bar -->
+      <div id="status-bar" class="status-bar">
+        <div id="status-indicator" class="status-indicator"></div>
+        <span id="status-message">Checking status...</span>
+      </div>
+
+      <main class="main">
+        <!-- Model Loading Progress (shown when downloading/loading) -->
+        <div id="loading-section" class="model-loading-section" style="display: none;">
+          <div class="loading-header">
+            <span class="loading-label">Downloading model...</span>
+            <button id="cancel-download-btn" class="cancel-btn" title="Cancel download">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="progress-bar">
+            <div id="loading-progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="loading-footer">
+            <p id="loading-text" class="loading-text">Initializing...</p>
+            <span id="loading-percent" class="loading-percent">0%</span>
+          </div>
+        </div>
+
+        <!-- Model Not Loaded (shown when no model is loaded) -->
+        <div id="not-loaded-section" class="model-not-loaded" style="display: none;">
+          <div class="model-not-loaded-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Download a Model to Get Started</h3>
+          <p class="not-loaded-description">To understand text in context, you need to download an AI model first. The model runs locally in your browser - no data is sent to external servers.</p>
+          <div class="setup-quick-steps">
+            <p class="quick-steps-title">Quick setup:</p>
+            <ol class="quick-steps-list">
+              <li>Click the button below to download a model</li>
+              <li>Select any text on any webpage</li>
+              <li>Get instant contextual meanings</li>
+            </ol>
+          </div>
+          <button id="open-popup-btn" class="open-popup-btn">Download Model</button>
+        </div>
+
+        <!-- Welcome Section (shown when model is ready but no history) -->
+        <section id="welcome-section" class="section welcome" style="display: none;">
+          <h2>How to use</h2>
+          <ol>
+            <li>Select any text on a webpage</li>
+            <li>A tooltip will appear with the contextual meaning</li>
+            <li>The AI understands the context around your selection</li>
+          </ol>
+          <div id="welcome-model-badge" class="current-model-badge">
+            <span class="current-model-badge-label">Active model:</span>
+            <span id="welcome-model-name" class="current-model-badge-name">-</span>
+          </div>
+        </section>
+
+        <!-- History Section (shown when there are lookups) -->
+        <section id="history-section" class="section history" style="display: none;">
+          <div class="section-header">
+            <h2>Recent lookups</h2>
+            <button id="clear-history-btn" class="clear-btn">Clear all</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="section settings">
+          <div class="section-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="settings-card">
+            <div class="setting-item">
+              <div class="setting-info">
+                <span class="setting-label">Trigger behavior</span>
+                <span class="setting-desc">Choose how to activate meaning lookup</span>
+              </div>
+              <select id="modifier-key-select" class="setting-select">
+                <option value="none">Select text only</option>
+                <option value="alt">Hold Alt/Option + Select</option>
+                <option value="ctrl">Hold Ctrl + Select</option>
+                <option value="shift">Hold Shift + Select</option>
+              </select>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Section (pushed to bottom) -->
+      <div class="bottom-section">
+        <!-- Account Section -->
+        <section id="account-section" class="section account">
+          <div class="section-header">
+            <h2>Account</h2>
+          </div>
+
+          <!-- User Card (shown when signed in) -->
+          <div id="user-card" class="user-card">
+            <img id="user-card-avatar" class="user-card-avatar" alt="User">
+            <div class="user-card-info">
+              <span id="user-card-name" class="user-card-name">-</span>
+              <span id="user-card-email" class="user-card-email">-</span>
+            </div>
+            <button id="signout-btn" class="signout-btn" title="Sign out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-note">
+            <svg class="footer-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>All processing happens locally on your device. No data is sent to external servers.</span>
+          </div>
+
+          <div class="footer-note">
+            <svg class="footer-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Removing Sense from your browser also deletes any downloaded models and cached data.</span>
+          </div>
+
+          <a class="support-link" href="mailto:lazysantara.help@gmail.com">
+            <svg class="footer-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>lazysantara.help@gmail.com</span>
+          </a>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

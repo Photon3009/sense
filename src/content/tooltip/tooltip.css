@@ -1,0 +1,214 @@
+:host {
+  all: initial;
+}
+
+.sense-tooltip {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  position: absolute;
+  z-index: 2147483647;
+  max-width: 400px;
+  min-width: 200px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333333;
+  pointer-events: auto;
+  animation: sense-fade-in 0.15s ease-out;
+}
+
+@keyframes sense-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sense-tooltip-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sense-tooltip-selected {
+  font-weight: 600;
+  color: #1a1a1a;
+  word-break: break-word;
+}
+
+.sense-tooltip-close {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666666;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sense-tooltip-close:hover {
+  background: #f0f0f0;
+  color: #333333;
+}
+
+.sense-tooltip-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sense-tooltip-content {
+  color: #444444;
+}
+
+.sense-tooltip-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666666;
+}
+
+.sense-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #666666;
+  border-radius: 50%;
+  animation: sense-spin 0.8s linear infinite;
+}
+
+@keyframes sense-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sense-tooltip-error {
+  color: #d32f2f;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sense-tooltip-error svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.sense-tooltip-init {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sense-tooltip-init-text {
+  color: #666666;
+}
+
+.sense-tooltip-init-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sense-tooltip-init-btn:hover {
+  background: #1d4ed8;
+}
+
+.sense-tooltip-init-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.sense-tooltip-progress {
+  margin-top: 8px;
+}
+
+.sense-progress-bar {
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sense-progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 2px;
+  transition: width 0.3s ease-out;
+}
+
+.sense-progress-text {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666666;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .sense-tooltip {
+    background: #1f1f1f;
+    border-color: #333333;
+    color: #e0e0e0;
+  }
+
+  .sense-tooltip-selected {
+    color: #ffffff;
+  }
+
+  .sense-tooltip-close:hover {
+    background: #333333;
+    color: #ffffff;
+  }
+
+  .sense-tooltip-content {
+    color: #cccccc;
+  }
+
+  .sense-tooltip-loading {
+    color: #999999;
+  }
+
+  .sense-spinner {
+    border-color: #444444;
+    border-top-color: #999999;
+  }
+
+  .sense-tooltip-error {
+    color: #ef5350;
+  }
+
+  .sense-tooltip-init-text {
+    color: #999999;
+  }
+
+  .sense-progress-bar {
+    background: #333333;
+  }
+
+  .sense-progress-text {
+    color: #999999;
+  }
+}
